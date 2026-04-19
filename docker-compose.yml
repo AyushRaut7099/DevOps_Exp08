@@ -1,0 +1,22 @@
+services:
+  mongodb:
+    image: mongo:6
+    container_name: exp08-mongodb
+    ports:
+      - "27018:27017"
+
+  backend:
+    build: ./backend
+    container_name: exp08-backend
+    ports:
+      - "3001:3000"
+    depends_on:
+      - mongodb
+
+  frontend:
+    build: ./frontend
+    container_name: exp08-frontend
+    ports:
+      - "8083:80"
+    depends_on:
+      - backend
